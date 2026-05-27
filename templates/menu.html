@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Smart Culinary Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="menu-page">
+    <div class="menu-wrapper">
+        <header class="menu-header">
+            <h1>Culinary Creations</h1>
+            <p>Freshly curated seasonal items</p>
+        </header>
+        
+        <div class="menu-grid">
+            {% for key, item in menu.items() %}
+            <div class="menu-card">
+                <div class="image-box">
+                    <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="{{ item.name }}">
+                    <span class="category-badge">{{ item.category }}</span>
+                </div>
+                <div class="card-details">
+                    <h3>{{ item.name }}</h3>
+                    <p class="price-tag">{{ item.price }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="navigation-footer">
+            <a href="/" class="back-link">← Return Home</a>
+        </div>
+    </div>
+</body>
+</html>

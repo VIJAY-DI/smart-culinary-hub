@@ -1,0 +1,32 @@
+name: Smart Culinary Hub CI-CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-ship:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 1. Clone Codebase Repository
+      uses: actions/checkout@v3
+
+    - name: 2. Initialize Docker Buildx Engine
+      uses: docker/setup-buildx-action@v2
+
+    - name: 3. Authenticate with Cloud Registry
+      uses: docker/login-action@v2
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+
+    - name: 4. Build and Push Production Image
+      uses: docker/build-push-action@v4
+      with:
+        context: .
+        file: ./Dockerfile
+        push: true
+        tags: |
+          ${{ secrets.DOCKER_USERNAME }}/smart-culinary-hub:latest
+          ${{ secrets.DOCKER_USERNAME }}/smart-culinary-hub:${{ github.run_number }}
